@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil - School Manager</title>
+</head>
+<body>
+    <h1>Bienvenue dans School Manager</h1>
+
+    <p>Notre application de gestion d'école.</p>
+<h2>Statistiques</h2>
+
+<p>{{ nb_students }} étudiant{{ nb_students|pluralize }}</p>
+
+<p>dont {{ nb_active }} actif{{ nb_active|pluralize }}</p>
+    <h2>Menu principal</h2>
+
+    <ul>
+    <li><a href="{% url 'students:list' %}">Liste des étudiants</a></li>
+    <li><a href="{% url 'teachers:list' %}">Liste des enseignants</a></li>
+    <li><a href="{% url 'pages:about' %}">À propos</a></li>
+</ul>
+</body>
+</html>

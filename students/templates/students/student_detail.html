@@ -1,0 +1,19 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détail de l'étudiant</title>
+</head>
+<body>
+    <h1>Détail de l'étudiant</h1>
+
+    <p>Prénom : {{ student.first_name }}</p>
+    <p>Nom : {{ student.last_name }}</p>
+    <p>Email : {{ student.email }}</p>
+    <p>Classe : {{ student.classe }}</p>
+    <p>Actif : {{ student.active }}</p>
+
+    <a href="{% url 'students:list' %}">Retour à la liste</a>
+</body>
+</html>

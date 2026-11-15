@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Fiche enseignant</title>
+</head>
+<body>
+
+    <h1>Fiche de l'enseignant</h1>
+
+    <p><strong>Prénom :</strong> {{ teacher.first_name }}</p>
+    <p><strong>Nom :</strong> {{ teacher.last_name }}</p>
+    <p><strong>Email :</strong> {{ teacher.email }}</p>
+    <p><strong>Matière :</strong> {{ teacher.subject }}</p>
+
+    <a href="{% url 'teachers:list' %}">Retour à la liste des enseignants</a>
+
+</body>
+</html>

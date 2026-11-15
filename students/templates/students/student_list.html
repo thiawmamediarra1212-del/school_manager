@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des étudiants</title>
+</head>
+<body>
+    <h1>Liste des étudiants</h1>
+    <form method="get">
+    <input type="text" name="q" value="{{ query }}"
+           placeholder="Nom ou prénom">
+    <button type="submit">Rechercher</button>
+</form>
+<form method="get">
+    <label>Filtrer par classe :</label>
+
+    <select name="classe">
+        <option value="">Toutes les classes</option>
+        <option value="L1">L1</option>
+        <option value="L2">L2</option>
+        <option value="L3">L3</option>
+        <option value="APD">APD</option>
+    </select>
+
+    <button type="submit">Filtrer</button>
+</form>
+    <ul>
+        {% for student in students %}
+            <li>
+                <a href="{% url 'students:detail' student.id %}">
+    {{ student.first_name }} {{ student.last_name }}
+</a>
+                - {{ student.classe }}
+                - {{ student.email }}
+            </li>
+        {% empty %}
+            <li>Aucun étudiant enregistré.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
