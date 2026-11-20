@@ -1,6 +1,10 @@
+
 from django.http import HttpResponse
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q
+from django.contrib import messages
+
+from .forms import StudentForm
 from .models import Student
 
 
@@ -50,3 +54,59 @@ def about(request):
     return HttpResponse(
         "School Manager est une application de gestion d'école."
     )
+
+
+def student_create(request):
+    if request.method == "POST":
+        form = StudentForm(request.POST)
+
+        if form.is_valid():
+            student = form.save()
+            messages.success(request, f"{student} a été inscrit(e).")
+            return redirect("students:detail", id=student.id)
+
+    else:
+        form = StudentForm()
+
+    return render(request, "students/student_form.html", {
+        "form": form,
+        "title": "Inscrire un étudiant",
+    })
+
+
+def student_update(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == "POST":
+        form = StudentForm(request.POST, instance=student)
+
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                f"La fiche de {student} a été mise à jour."
+            )
+            return redirect("students:detail", id=student.id)
+
+    else:
+        form = StudentForm(instance=student)
+
+    return render(request, "students/student_form.html", {
+        "form": form,
+        "title": f"Modifier {student}",
+        "student": student,
+    })
+
+
+def student_delete(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == "POST":
+        name = str(student)
+        student.delete()
+        messages.success(request, f"{name} a été supprimé(e).")
+        return redirect("students:list")
+
+    return render(request, "students/student_confirm_delete.html", {
+        "student": student
+    })

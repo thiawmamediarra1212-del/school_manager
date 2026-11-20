@@ -1,19 +1,38 @@
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Détail de l'étudiant</title>
-</head>
-<body>
-    <h1>Détail de l'étudiant</h1>
+{% extends "base.html" %}
 
-    <p>Prénom : {{ student.first_name }}</p>
-    <p>Nom : {{ student.last_name }}</p>
-    <p>Email : {{ student.email }}</p>
-    <p>Classe : {{ student.classe }}</p>
-    <p>Actif : {{ student.active }}</p>
+{% block title %}Détail de l'étudiant · School Manager{% endblock %}
 
-    <a href="{% url 'students:list' %}">Retour à la liste</a>
-</body>
-</html>
+{% block content %}
+
+<h1>Détail de l'étudiant</h1>
+
+<p>Prénom : {{ student.first_name }}</p>
+<p>Nom : {{ student.last_name }}</p>
+<p>Email : {{ student.email }}</p>
+<p>Classe : {{ student.classe }}</p>
+<p>Téléphone : {{ student.phone }}</p>
+<p>Date de naissance : {{ student.birth_date }}</p>
+<p>Actif : {{ student.active }}</p>
+
+<br>
+
+<a href="{% url 'students:update' student.id %}">
+    Modifier cet étudiant
+</a>
+
+<br><br>
+
+<a href="{% url 'students:delete' student.id %}">
+    Supprimer cet étudiant
+</a>
+
+<br><br>
+
+<a href="{% url 'students:list' %}">
+    Retour à la liste
+</a>
+
+{% endblock %}
+
+

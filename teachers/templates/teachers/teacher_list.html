@@ -1,25 +1,32 @@
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Liste des enseignants</title>
-</head>
-<body>
-    <h1>Liste des enseignants</h1>
 
-    <ul>
-        {% for teacher in teachers %}
-            <li>
-                <a href="{% url 'teachers:detail' teacher.id %}">
-    {{ teacher.first_name }} {{ teacher.last_name }}
-</a>
-        
-                - Matière : {{ teacher.subject }}
-            </li>
-        {% endfor %}
-    </ul>
+{% extends "base.html" %}
 
-    <a href="{% url 'pages:home' %}">Retour à l'accueil</a>
-</body>
-</html>
+{% block title %}Liste des enseignants · School Manager{% endblock %}
+
+{% block content %}
+
+<h1>Liste des enseignants</h1>
+
+<p>
+    <a href="{% url 'teachers:create' %}">
+        + Ajouter un enseignant
+    </a>
+</p>
+
+<ul>
+    {% for teacher in teachers %}
+        <li>
+            <a href="{% url 'teachers:detail' teacher.id %}">
+                {{ teacher.first_name }} {{ teacher.last_name }}
+            </a>
+            - Matière : {{ teacher.subject }}
+        </li>
+    {% empty %}
+        <li>Aucun enseignant enregistré.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'pages:home' %}">Retour à l'accueil</a>
+
+{% endblock %}
