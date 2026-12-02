@@ -1,7 +1,9 @@
 from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
 from students.models import Student
 
 
+@login_required
 def home(request):
     nb_students = Student.objects.count()
     nb_active = Student.objects.filter(active=True).count()

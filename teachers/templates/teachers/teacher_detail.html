@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Fiche enseignant</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Fiche enseignant · School Manager{% endblock %}
+
+{% block content %}
 
     <h1>Fiche de l'enseignant</h1>
 
@@ -13,7 +11,12 @@
     <p><strong>Email :</strong> {{ teacher.email }}</p>
     <p><strong>Matière :</strong> {{ teacher.subject }}</p>
 
-    <a href="{% url 'teachers:list' %}">Retour à la liste des enseignants</a>
+{% if perms.teachers.change_teacher %}
+<a href="{% url 'teachers:update' teacher.id %}">Modifier</a>
+{% endif %}
+{% if perms.teachers.delete_teacher %}
+<a href="{% url 'teachers:delete' teacher.id %}">Supprimer</a>
+{% endif %}
+<a href="{% url 'teachers:list' %}">Retour à la liste des enseignants</a>
 
-</body>
-</html>
+{% endblock %}

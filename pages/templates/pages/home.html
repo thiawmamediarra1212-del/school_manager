@@ -1,11 +1,9 @@
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Accueil - School Manager</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Accueil · School Manager{% endblock %}
+
+{% block content %}
     <h1>Bienvenue dans School Manager</h1>
 
     <p>Notre application de gestion d'école.</p>
@@ -21,5 +19,4 @@
     <li><a href="{% url 'teachers:list' %}">Liste des enseignants</a></li>
     <li><a href="{% url 'pages:about' %}">À propos</a></li>
 </ul>
-</body>
-</html>
+{% endblock %}

@@ -1,11 +1,14 @@
 
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required, permission_required
 
 from .models import Teacher
 from .forms import TeacherForm
 
 
+@login_required
+@permission_required("teachers.view_teacher", raise_exception=True)
 def teacher_list(request):
     context = {
         "teachers": Teacher.objects.all()
@@ -13,6 +16,8 @@ def teacher_list(request):
     return render(request, "teachers/teacher_list.html", context)
 
 
+@login_required
+@permission_required("teachers.view_teacher", raise_exception=True)
 def teacher_detail(request, id):
     teacher = get_object_or_404(Teacher, id=id)
     context = {
@@ -21,6 +26,8 @@ def teacher_detail(request, id):
     return render(request, "teachers/teacher_detail.html", context)
 
 
+@login_required
+@permission_required("teachers.add_teacher", raise_exception=True)
 def teacher_create(request):
     if request.method == "POST":
         form = TeacherForm(request.POST)
@@ -39,3 +46,39 @@ def teacher_create(request):
     }
 
     return render(request, "teachers/teacher_form.html", context)
+
+
+@login_required
+@permission_required("teachers.change_teacher", raise_exception=True)
+def teacher_update(request, id):
+    teacher = get_object_or_404(Teacher, id=id)
+
+    if request.method == "POST":
+        form = TeacherForm(request.POST, instance=teacher)
+        if form.is_valid():
+            form.save()
+            messages.success(request, f"La fiche de {teacher} a été mise à jour.")
+            return redirect("teachers:detail", id=teacher.id)
+    else:
+        form = TeacherForm(instance=teacher)
+
+    return render(request, "teachers/teacher_form.html", {
+        "form": form,
+        "title": f"Modifier {teacher}",
+    })
+
+
+@login_required
+@permission_required("teachers.delete_teacher", raise_exception=True)
+def teacher_delete(request, id):
+    teacher = get_object_or_404(Teacher, id=id)
+
+    if request.method == "POST":
+        name = str(teacher)
+        teacher.delete()
+        messages.success(request, f"{name} a été supprimé(e).")
+        return redirect("teachers:list")
+
+    return render(request, "teachers/teacher_confirm_delete.html", {
+        "teacher": teacher,
+    })

@@ -17,15 +17,15 @@
 
 <br>
 
-<a href="{% url 'students:update' student.id %}">
-    Modifier cet étudiant
-</a>
-
+{% if perms.students.change_student %}
+<a href="{% url 'students:update' student.id %}">Modifier cet étudiant</a>
 <br><br>
+{% endif %}
 
-<a href="{% url 'students:delete' student.id %}">
-    Supprimer cet étudiant
-</a>
+{% if perms.students.delete_student %}
+<a href="{% url 'students:delete' student.id %}">Supprimer cet étudiant</a>
+<br><br>
+{% endif %}
 
 <br><br>
 

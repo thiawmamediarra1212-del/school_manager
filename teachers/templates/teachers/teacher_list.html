@@ -8,11 +8,9 @@
 
 <h1>Liste des enseignants</h1>
 
-<p>
-    <a href="{% url 'teachers:create' %}">
-        + Ajouter un enseignant
-    </a>
-</p>
+{% if perms.teachers.add_teacher %}
+<p><a href="{% url 'teachers:create' %}">+ Ajouter un enseignant</a></p>
+{% endif %}
 
 <ul>
     {% for teacher in teachers %}

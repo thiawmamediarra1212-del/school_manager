@@ -1,14 +1,10 @@
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Ajouter un étudiant</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>Ajouter un nouvel étudiant</h1>
+{% block title %}{{ title }} · School Manager{% endblock %}
 
+{% block content %}
+    <h1>{{ title }}</h1>
     <form method="POST">
         {% csrf_token %}
 
@@ -21,5 +17,4 @@
 
     <a href="{% url 'students:list' %}">Retour à la liste</a>
 
-</body>
-</html>
+{% endblock %}

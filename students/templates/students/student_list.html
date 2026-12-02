@@ -1,11 +1,9 @@
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Liste des étudiants</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Liste des étudiants · School Manager{% endblock %}
+
+{% block content %}
     <h1>Liste des étudiants</h1>
     <form method="get">
     <input type="text" name="q" value="{{ query }}"
@@ -25,6 +23,9 @@
 
     <button type="submit">Filtrer</button>
 </form>
+    {% if perms.students.add_student %}
+        <p><a href="{% url 'students:create' %}">Inscrire</a></p>
+    {% endif %}
     <ul>
         {% for student in students %}
             <li>
@@ -39,5 +40,4 @@
         {% endfor %}
     </ul>
 
-</body>
-</html>
+{% endblock %}

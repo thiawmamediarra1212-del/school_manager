@@ -3,17 +3,14 @@ from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required, permission_required
 
 from .forms import StudentForm
 from .models import Student
 
 
-def home(request):
-    return HttpResponse(
-        "<h1>Bienvenue dans School Manager</h1>"
-    )
-
-
+@login_required
+@permission_required("students.view_student", raise_exception=True)
 def student_list(request):
     query = request.GET.get("q", "")
     classe = request.GET.get("classe", "")
@@ -38,12 +35,16 @@ def student_list(request):
     return render(request, "students/student_list.html", context)
 
 
+@login_required
+@permission_required("students.view_student", raise_exception=True)
 def student_detail(request, id):
     student = get_object_or_404(Student, id=id)
     context = {"student": student}
     return render(request, "students/student_detail.html", context)
 
 
+@login_required
+@permission_required("students.view_student", raise_exception=True)
 def students_by_class(request, classe):
     students = Student.objects.filter(classe=classe)
     context = {"students": students}
@@ -56,6 +57,8 @@ def about(request):
     )
 
 
+@login_required
+@permission_required("students.add_student", raise_exception=True)
 def student_create(request):
     if request.method == "POST":
         form = StudentForm(request.POST)
@@ -74,6 +77,8 @@ def student_create(request):
     })
 
 
+@login_required
+@permission_required("students.change_student", raise_exception=True)
 def student_update(request, id):
     student = get_object_or_404(Student, id=id)
 
@@ -98,6 +103,8 @@ def student_update(request, id):
     })
 
 
+@login_required
+@permission_required("students.delete_student", raise_exception=True)
 def student_delete(request, id):
     student = get_object_or_404(Student, id=id)
 
